@@ -317,12 +317,12 @@ class MetaLearningWrapper(Wrapper):
 
         obs, reward, done, truncated, info = self.env.step(action)
 
-        # concatenate previous variables into observation
-        obs_wrapped = self.wrap_obs(obs)
-
         # update previous variables
         self.prev_action = action
         self.prev_reward = reward
+
+        # concatenate previous variables into observation
+        obs_wrapped = self.wrap_obs(obs)
 
         return obs_wrapped, reward, done, truncated, info
     
