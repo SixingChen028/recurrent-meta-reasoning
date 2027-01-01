@@ -38,8 +38,8 @@ Each directory follows the same structure:
 │   ├── argument.py       # Hyperparameter settings
 │   ├── replaybuffer.py   # Episode replay buffer for trainer
 │   └── utils.py          # Utilities for the case study
-├── results/
-│   └── exp_*/            # Trained model checkpoints (one folder per hyperparameter setting and seed)
+├── results/              # Created by training (not included in this repository)
+│   └── exp_*/            # One folder per hyperparameter setting and seed
 │       └── net.pth       # Saved network weights
 ├── train.py              # Training
 ├── simulate*.py          # Simulation / evaluation
@@ -96,7 +96,7 @@ Each `run_train.sh` requests 8 CPUs, 10 GB RAM per CPU, and runs a SLURM array o
 | `eyeplan`         | ~12 hours     |
 | `vikbladhburgess` | ~4 hours      |
 
-Results (model checkpoints and logs) are saved under `<case_study>/results/`.
+Results (model checkpoints and logs) are saved under `<case_study>/results/`. Trained checkpoints are not included in this repository, so each case study must be trained before running its simulation and analysis scripts.
 
 ### Simulation & Analysis
 
