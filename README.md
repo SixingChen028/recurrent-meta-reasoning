@@ -41,7 +41,7 @@ Each directory follows the same structure:
 │   └── utils.py          # Utilities for the case study
 ├── results/              # Created by training
 ├── train.py              # Training
-├── simulate*.py          # Simulation / evaluation
+├── simulate_*.py         # Simulation / evaluation
 ├── analysis_*.py         # Analysis
 ├── plot_*.py             # Plotting
 ├── run_*.sh              # SLURM cluster script for running python code
@@ -58,16 +58,16 @@ Each directory follows the same structure:
 pip install torch gymnasium numpy scipy scikit-learn matplotlib seaborn pandas networkx statsmodels
 ```
 
-> Python 3.9+ and PyTorch 2.0+ are recommended.
+Python 3.9+ and PyTorch 2.0+ are recommended.
 
 ### Training
 
-Each case study can be trained independently. Training each agent requires running 5 random seeds and can take several hours; **a CPU cluster is strongly recommended**.
+Each case study can be trained independently. Training each agent requires running 5 random seeds and can take several hours. A CPU cluster is strongly recommended.
 
 Each case study directory contains two sets of shell scripts:
 
-- `run_*.sh` — SLURM job scripts (resource requests, array indices, Python invocation)
-- `submit_*.sh` — wrapper scripts that loop over hyperparameter grids and call `sbatch run_*.sh`
+- `run_*.sh` : SLURM job scripts (resource requests, array indices, Python invocation)
+- `submit_*.sh` : wrapper scripts that loop over hyperparameter grids and call `sbatch run_*.sh`
 
 To launch all training jobs for a case study, simply run the submit script:
 
