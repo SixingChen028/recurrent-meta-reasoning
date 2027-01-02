@@ -23,8 +23,9 @@ Each directory corresponds to one of the four case studies in the paper:
 | `eyechoice/`       | Gaze-based value sampling in a simple choice task (Callaway et al., 2021) |
 | `richwallis/`      | Neural dynamics in macaque OFC in a binary choice task (Rich & Wallis, 2016) |
 | `mcgintylupkin/`   | Neural geometry in macaque OFC in a binary choice task  (McGinty & Lupkin, 2023) |
-| `eyeplan/`         | Gaze-based planning strategy in a planning task  (Callaway et al., 2024) |
+| `eyeplan/`         | Gaze-based planning in a planning task  (Callaway et al., 2024) |
 | `vikbladhburgess/` | Step-by-step mental simulation in human MEG in a planning task (Vikbladh et al., 2024) |
+| `metamemory/`      | Metacognitive control of memory recall in two memory tasks (Callaway et al., 2024) |
 
 Each directory follows the same structure:
 
@@ -38,9 +39,7 @@ Each directory follows the same structure:
 │   ├── argument.py       # Hyperparameter settings
 │   ├── replaybuffer.py   # Episode replay buffer for trainer
 │   └── utils.py          # Utilities for the case study
-├── results/              # Created by training (not included in this repository)
-│   └── exp_*/            # One folder per hyperparameter setting and seed
-│       └── net.pth       # Saved network weights
+├── results/              # Created by training
 ├── train.py              # Training
 ├── simulate*.py          # Simulation / evaluation
 ├── analysis_*.py         # Analysis
@@ -86,17 +85,7 @@ cd <case_study>
 sbatch submit_train.sh
 ```
 
-Each `run_train.sh` requests 8 CPUs, 10 GB RAM per CPU, and runs a SLURM array of 5 jobs (one per random seed). Typical wall-clock times:
-
-| Case Study        | Time per seed |
-| ----------------- | ------------- |
-| `eyechoice`       | ~4 hours      |
-| `richwallis`      | ~4 hours      |
-| `mcgintylupkin`   | ~4 hours      |
-| `eyeplan`         | ~12 hours     |
-| `vikbladhburgess` | ~4 hours      |
-
-Results (model checkpoints and logs) are saved under `<case_study>/results/`. Trained checkpoints are not included in this repository, so each case study must be trained before running its simulation and analysis scripts.
+Results (model checkpoints and logs) are saved under `<case_study>/results/`.
 
 ### Simulation & Analysis
 

@@ -1,5 +1,6 @@
 # training outputs (checkpoints, logs, simulation data)
 */results/
+metamemory/*/results/
 
 # macOS folder metadata
 .DS_Store
