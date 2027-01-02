@@ -1,13 +1,15 @@
 #!/bin/bash
-#SBATCH --job-name=ec
+#SBATCH --job-name=vb
 #SBATCH --cpus-per-task=1
-#SBATCH --time=00:15:00
-#SBATCH --mem-per-cpu=10G
+#SBATCH --time=00:30:00
+#SBATCH --mem-per-cpu=16G
 #SBATCH -e ./results/slurm-%A_%a.err
 #SBATCH -o ./results/slurm-%A_%a.out
 #SBATCH --array=0-4
 
 python -u analysis_rsa.py \
     --jobid=$SLURM_ARRAY_TASK_ID \
-    --path=./results
-
+    --path=./results \
+    --sr_corrupt=${1} \
+    --sr_corrupt_mode=${2} \
+    --cost=${3}

@@ -37,13 +37,20 @@ class ArgParser:
         # environment parameters
         self.parser.add_argument('--reward_point', type = float, default = 2., help = 'reward point')
         self.parser.add_argument('--default_point', type = float, default = -1., help = 'default point')
-        self.parser.add_argument('--t_max', type = int, default = 30, help = 'max time steps per episode')
+        self.parser.add_argument('--t_max', type = int, default = 15, help = 'max time steps per episode')
         self.parser.add_argument('--cost', type = float, default = 0.02, help = 'cost per action')
-        self.parser.add_argument('--aux_cost', type = float, default = 0.1, help = 'auxiliary cost per action')
+        self.parser.add_argument('--cost_pretrain', type = float, default = 0.01, help = 'cost per action in pretraining')
+        self.parser.add_argument('--on_path_bonus', type = float, default = 0.05, help = 'on-path bonus in pretraining')
+        self.parser.add_argument('--bonus_mode', type = str, default = 'unordered', help = 'on-path bonus mode (unordered or ordered)')
         self.parser.add_argument('--scale_factor', type = float, default = 1 / 2, help = 'reward scale factor')
+        self.parser.add_argument('--shuffle_nodes', type = bool, default = True, help = 'if shuffle nodes every episode')
+        self.parser.add_argument('--sr_corrupt', type = int, default = 0, help = 'if corrupt successor features')
+        self.parser.add_argument('--sr_corrupt_mode', type = str, default = 'episode', help = 'successor feature corruption mode (world, rule, or episode)')
+        self.parser.add_argument('--sr_corrupt_mode_pretrain', type = str, default = 'world', help = 'successor feature corruption mode in pretraining')
 
         # training parameters
-        self.parser.add_argument('--num_episodes', type = int, default = 10000000, help = 'training episodes')
+        self.parser.add_argument('--num_episodes', type = int, default = 20000000, help = 'training episodes')
+        self.parser.add_argument('--num_episodes_pretrain', type = int, default = 20000000, help = 'training episodes in pretraining')
         self.parser.add_argument('--lr', type = float, default = 1e-3, help = 'learning rate')
         self.parser.add_argument('--batch_size', type = int, default = 40, help = 'batch_size')
         self.parser.add_argument('--max_grad_norm', type = float, default = 1.0, help = 'gradient clipping')
@@ -51,8 +58,8 @@ class ArgParser:
         self.parser.add_argument('--lamda', type = float, default = 1.0, help = 'generalized advantage estimation coefficient')
         self.parser.add_argument('--beta_v', type = float, default = 0.05, help = 'value loss coefficient')
         self.parser.add_argument('--beta_e', type = float, default = 0.05, help = 'entropy regularization coefficient')
-        self.parser.add_argument('--beta_e_init', type = float, default = 0.01, help = 'initial entropy regularization coefficient')
-        self.parser.add_argument('--beta_e_final', type = float, default = 0.005, help = 'final entropy regularization coefficient')
+        self.parser.add_argument('--beta_e_init', type = float, default = 0.05, help = 'initial entropy regularization coefficient')
+        self.parser.add_argument('--beta_e_final', type = float, default = 0.01, help = 'final entropy regularization coefficient')
         self.parser.add_argument('--kappa_squared', type = float, default = 0., help = 'noise proportion in hidden state variance')
 
         # parse arguments

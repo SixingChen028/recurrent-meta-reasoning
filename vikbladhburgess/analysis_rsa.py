@@ -31,7 +31,7 @@ parser = ArgParser()
 args = parser.args
 
 # set experiment path
-exp_path = os.path.join(args.path, f'exp_{args.jobid}')
+exp_path = os.path.join(args.path, f'exp_{args.cost}_{args.jobid}')
 
 # # set printing path
 # sys.stdout = open(os.path.join(exp_path, 'output_cog.txt'), 'w')
@@ -49,8 +49,11 @@ env = MetaLearningWrapper(
         default_point = args.default_point,
         t_max = args.t_max,
         cost = args.cost,
-        aux_cost = 0.,
+        on_path_bonus = 0.,
         scale_factor = args.scale_factor,
+        shuffle_nodes = False,
+        sr_corrupt = bool(args.sr_corrupt),
+        sr_corrupt_mode = args.sr_corrupt_mode,
     )
 )
 
@@ -63,7 +66,7 @@ Preprocessing
 """
 
 # load data
-data = load_data(os.path.join(exp_path, f'data_simulation.p'))
+data = load_data(os.path.join(exp_path, f'data_simulation_rsa.p'))
 data = preprocess(data, args)
 num_trials = len(data['action_seqs'])
 print('Keys:', data.keys())
@@ -78,7 +81,7 @@ Set logger path
 """
 
 # set experiment path
-exp_path = os.path.join(args.path, f'logger_{args.jobid}')
+exp_path = os.path.join(args.path, f'logger_{args.cost}_{args.jobid}')
 if not os.path.exists(exp_path):
     os.makedirs(exp_path)
 

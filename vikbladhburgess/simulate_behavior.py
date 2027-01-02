@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import random
 import torch
@@ -5,6 +6,8 @@ import warnings
 warnings.filterwarnings('ignore')
 
 from modules import *
+
+torch.set_num_threads(1)
 
 
 if __name__ == '__main__':
@@ -20,7 +23,7 @@ if __name__ == '__main__':
     args = parser.args
 
     # set experiment path
-    exp_path = os.path.join(args.path, f'exp_{args.jobid}')
+    exp_path = os.path.join(args.path, f'exp_{args.cost}_{args.jobid}')
 
     # load net
     net = torch.load(os.path.join(exp_path, f'net.pth'), weights_only = False)
@@ -32,8 +35,11 @@ if __name__ == '__main__':
             default_point = args.default_point,
             t_max = args.t_max,
             cost = args.cost,
-            aux_cost = 0.,
+            on_path_bonus = 0.,
             scale_factor = args.scale_factor,
+            shuffle_nodes = False,
+            sr_corrupt = bool(args.sr_corrupt),
+            sr_corrupt_mode = args.sr_corrupt_mode,
         )
     )
 
@@ -44,11 +50,8 @@ if __name__ == '__main__':
         env = env,
         num_trials = num_trials,
         greedy = False,
-        include_hidden = True,
+        include_hidden = False,
         include_logits = False,
         include_policy = False,
     )
-    save_data(data, os.path.join(exp_path, f'data_simulation.p'))
-
-
-
+    save_data(data, os.path.join(exp_path, f'data_simulation_behavior.p'))

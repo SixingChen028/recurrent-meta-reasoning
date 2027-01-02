@@ -179,6 +179,7 @@ class BatchMaskA2C:
             print_frequency = None,
             checkpoint_frequency = None,
             checkpoint_path = None,
+            on_path_bonus_schedule = None,
         ):
         """
         Train the model.
@@ -188,6 +189,7 @@ class BatchMaskA2C:
             print_frequency: an integer.
             checkpoint_frequency: an integer.
             checkpoint_path: a string.
+            on_path_bonus_schedule: an array.
 
         Returns:
             data: a dictionary. training data.
@@ -209,6 +211,11 @@ class BatchMaskA2C:
         # train the model
         start_time = time.time()
         for batch in range(num_batches):
+            # update on-path bonus
+            if on_path_bonus_schedule is not None:
+                on_path_bonus = on_path_bonus_schedule[batch] if batch < len(on_path_bonus_schedule) else on_path_bonus_schedule[-1]
+                self.env.call('set_on_path_bonus', on_path_bonus)
+
             # train the model for one episode
             data_episode = self.train_one_episode()
         

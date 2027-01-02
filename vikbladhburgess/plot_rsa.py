@@ -21,7 +21,7 @@ font = fm.FontProperties(fname = './fonts/Arial.ttf')
 fm.fontManager.addfont('./fonts/Arial.ttf') # registers the font
 plt.rcParams['font.family'] = font.get_name()
 
-NUM_JOBS = 5
+NUM_JOBS = 10
 
 
 
@@ -46,7 +46,7 @@ Read data
 data = []
 for jobid in range(NUM_JOBS):
 
-    exp_path = os.path.join(args.path, f'logger_{jobid}')
+    exp_path = os.path.join(args.path, f'logger_{args.cost}_{jobid}')
 
     with open(os.path.join(exp_path, 'logger_rsa.pkl'), 'rb') as file:
         data_jobid = pickle.load(file)

@@ -31,6 +31,9 @@ def simulate(
         'stop_features': [],
         'fixation_seqs': [],
         'action_seqs': [],
+        'path_lengths': [],
+        'true_values': [],
+        'sr_values': [],
     }
     if include_hidden:
         data['hidden_seqs'] = []
@@ -64,6 +67,18 @@ def simulate(
         obs = torch.Tensor(obs).unsqueeze(dim = 0) # (1, feature_dim)
         action_mask = torch.tensor(info['mask']) # (action_dim,)
 
+        # compute values based on true rollout and successor features
+        reward_counts, _ = env.env.compute_successor_features(
+            env.env.start_node,
+            stop_feature = env.env.sr_stop_feature,
+            nodes = env.env.sr_nodes,
+            reward_feature_dict = env.env.sr_reward_feature_dict,
+            stop_feature_dict = env.env.sr_stop_feature_dict,
+        )
+        num_reward = reward_counts[env.env.reward_feature]
+        sr_value = num_reward * env.env.reward_point + (reward_counts.sum() - num_reward) * env.env.default_point
+        true_value = env.env.compute_cumulative_reward()
+
         with torch.no_grad():
             # iterate through a trial
             while not done:
@@ -96,6 +111,9 @@ def simulate(
             data['stop_features'].append(int(env.env.stop_feature))
             data['fixation_seqs'].append(fixation_seq_ep)
             data['action_seqs'].append(action_seq_ep)
+            data['path_lengths'].append(len(env.env.rollout_path) - 1)
+            data['true_values'].append(true_value)
+            data['sr_values'].append(sr_value)
             if include_hidden:
                 data['hidden_seqs'].append(hidden_seq_ep)
             if include_logits:
