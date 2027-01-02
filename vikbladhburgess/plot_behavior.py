@@ -17,8 +17,8 @@ font = fm.FontProperties(fname = './fonts/Arial.ttf')
 fm.fontManager.addfont('./fonts/Arial.ttf') # registers the font
 plt.rcParams['font.family'] = font.get_name()
 
-NUM_JOBS = 10
-COSTS = [0.03, 0.05, 0.07, 0.09]
+NUM_JOBS = 5
+COSTS = [0.06, 0.1, 0.14, 0.18]
 
 
 
@@ -67,7 +67,7 @@ color_low = np.array(mcolors.to_rgb('#4745e8'))
 color_high = np.array(mcolors.to_rgb('#3ac993'))
 colors = [tuple((1 - c / (len(COSTS) - 1)) * color_low + c / (len(COSTS) - 1) * color_high) for c in range(len(COSTS))]
 
-COSTS_COMPARED = [0.05, 0.09]
+COSTS_COMPARED = [0.1, 0.18]
 colors_compared = ['#4745e8', '#3ac993']
 
 
@@ -111,7 +111,7 @@ ax.set_xticklabels(['MB', 'SR'] * len(COSTS_COMPARED))
 ax.set_ylabel('Mean beta estimate')
 ax.axhline(0, color = '#9a9a94', linewidth = 1, zorder = 0)
 ax.set_ylim(top = top * 1.2)
-ax.legend([plt.Rectangle((0, 0), 1, 1, color = color) for color in colors_compared], [f'{cost}' for cost in COSTS_COMPARED],
+ax.legend([plt.Rectangle((0, 0), 1, 1, color = color) for color in colors_compared], [f'{cost:.2f}' for cost in COSTS_COMPARED],
           title = 'Cost', frameon = False, loc = 'upper left', fontsize = 10, title_fontsize = 'small', bbox_to_anchor = (0, 1.1))
 plt.title('Agent', pad = 15)
 plt.tight_layout()
@@ -131,7 +131,7 @@ for i, cost in enumerate(COSTS_COMPARED):
     c = COSTS.index(cost)
     mean = np.nanmean(lengths_by_depth[c], axis = 0)
     error = np.nanstd(lengths_by_depth[c], axis = 0) / np.sqrt(NUM_JOBS)
-    plt.errorbar(depths, mean, yerr = error, marker = 'o', capsize = 0, color = colors_compared[i], label = f'{cost}')
+    plt.errorbar(depths, mean, yerr = error, marker = 'o', capsize = 0, color = colors_compared[i], label = f'{cost:.2f}')
 plt.xlim(0.7, 3.3)
 plt.ylim(0.7, 3.7)
 plt.xlabel('Planning depth')
@@ -226,7 +226,7 @@ plt.figure(figsize = (3.7, 2.8))
 for c, cost in enumerate(COSTS):
     mean = np.nanmean(lengths_by_depth[c], axis = 0)
     error = np.nanstd(lengths_by_depth[c], axis = 0) / np.sqrt(NUM_JOBS)
-    plt.errorbar(depths, mean, yerr = error, marker = 'o', capsize = 0, color = colors[c], label = f'{cost}')
+    plt.errorbar(depths, mean, yerr = error, marker = 'o', capsize = 0, color = colors[c], label = f'{cost:.2f}')
 plt.xlim(0.8, 3.2)
 plt.ylim(0.7, 3.7)
 plt.xlabel('Planning depth')
@@ -253,7 +253,7 @@ for c, cost in enumerate(COSTS):
     for jobid in range(NUM_JOBS):
         ax.plot(depths, lengths_by_depth[c, jobid], marker = 'o', markersize = 4, linewidth = 1, alpha = 0.45, color = colors[c], label = f'seed {jobid}')
     ax.plot(depths, np.nanmean(lengths_by_depth[c], axis = 0), marker = 'o', markersize = 7, linewidth = 2.5, color = colors[c], zorder = 5)
-    ax.set_title(f'cost {cost}')
+    ax.set_title(f'cost {cost:.2f}')
     ax.set_xticks(depths)
     ax.set_xlabel('Planning depth')
     ax.legend(frameon = False, fontsize = 7, loc = 'upper left')

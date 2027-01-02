@@ -447,7 +447,7 @@ plt.ylim((0, 1))
 plt.xlabel('Path value')
 plt.ylabel('p(query frontier node)')
 plt.title('Agent', pad = 15)
-# plt.title(f'Cost = {args.cost * 8:.2f}', pad = 15)
+# plt.title(f'Cost = {args.cost:.2f}', pad = 15)
 plt.tight_layout()
 plt.savefig(os.path.join(exp_path, 'p_cog_frontier.pdf'), bbox_inches = 'tight')
 

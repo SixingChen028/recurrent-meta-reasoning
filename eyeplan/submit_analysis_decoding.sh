@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for cost in 0.03
+for cost in 0.24
 do
     for beta_e_final in 0.04
     do

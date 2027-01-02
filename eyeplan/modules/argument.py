@@ -37,7 +37,7 @@ class ArgParser:
         # environment parameters
         self.parser.add_argument('--num_nodes', type = int, default = 11, help = 'number of nodes')
         self.parser.add_argument('--t_max', type = int, default = 100, help = 'max time steps per episode')
-        self.parser.add_argument('--cost', type = float, default = 0.01, help = 'cost per action')
+        self.parser.add_argument('--cost', type = float, default = 0.08, help = 'cost per action')
         self.parser.add_argument('--scale_factor', type = float, default = 1 / 8, help = 'reward scale factor')
         self.parser.add_argument('--shuffle_nodes', type = bool, default = True, help = 'if shuffle nodes')
         self.parser.add_argument('--mask_fixation', type = bool, default = True, help = 'if mask fixations')

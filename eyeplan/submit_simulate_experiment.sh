@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for cost in 0.01
+for cost in 0.08
 do
     for kappa_squared in 0.0 0.1 0.2 0.3 0.4 0.5 0.6
     do

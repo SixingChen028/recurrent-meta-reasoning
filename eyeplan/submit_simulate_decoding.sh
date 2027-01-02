@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# for cost in 0.02 0.03 0.04
+# for cost in 0.16 0.24 0.32
 # do
 #     for beta_e_final in 0.04
 #     do
@@ -12,7 +12,7 @@
 # done
 
 
-for cost in 0.03
+for cost in 0.24
 do
     for beta_e_final in 0.04
     do

@@ -126,7 +126,7 @@ class CircularRolloutEnv(gym.Env):
 
         self.time_elapsed += 1
         done = False
-        reward = -self.cost # initialize reward as cost
+        reward = -self.cost * self.scale_factor # initialize reward as cost
 
         # simulate
         if action < self.num_nodes:
@@ -138,13 +138,13 @@ class CircularRolloutEnv(gym.Env):
                     and self.fixation_node == self.rollout_path[self.path_progress]
                     and action == self.rollout_path[self.path_progress + 1]
                 ):
-                    reward += self.on_path_bonus
+                    reward += self.on_path_bonus * self.scale_factor
                     self.path_progress += 1
 
             # bonus for simulating any unvisited node on the path
             else:
                 if action in self.rollout_path[1:] and action not in self.on_path_visited:
-                    reward += self.on_path_bonus
+                    reward += self.on_path_bonus * self.scale_factor
                     self.on_path_visited.add(action)
 
             self.fixation_node = action

@@ -21,7 +21,7 @@ font = fm.FontProperties(fname = './fonts/Arial.ttf')
 fm.fontManager.addfont('./fonts/Arial.ttf') # registers the font
 plt.rcParams['font.family'] = font.get_name()
 
-NUM_JOBS = 10
+NUM_JOBS = 5
 
 
 

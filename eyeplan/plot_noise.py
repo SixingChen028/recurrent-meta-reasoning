@@ -20,7 +20,7 @@ fm.fontManager.addfont('./fonts/Arial.ttf') # registers the font
 plt.rcParams['font.family'] = font.get_name()
 
 NUM_JOBS = 5
-COST = 0.03
+COST = 0.24
 BETA_E_FINAL = 0.04
 NOISES = [0.0, 0.3, 0.6]
 

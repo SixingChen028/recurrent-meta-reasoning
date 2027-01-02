@@ -20,7 +20,7 @@ fm.fontManager.addfont('./fonts/Arial.ttf') # registers the font
 plt.rcParams['font.family'] = font.get_name()
 
 NUM_JOBS = 5
-COSTS = [0.02, 0.03, 0.04]
+COSTS = [0.16, 0.24, 0.32]
 BETA_E_FINAL = 0.04
 NOISE = 0.0
 
@@ -83,7 +83,7 @@ for i, cost in enumerate(COSTS):
 means = k_frontier.mean(axis = 0)
 errors = k_frontier.std(axis = 0, ddof = 1) / np.sqrt(NUM_JOBS)
 plt.figure(figsize = (2.5, 2.6))
-plt.errorbar(np.array(COSTS) * 8, means, yerr = errors, fmt = 'o-', color = 'black', ecolor = 'black', elinewidth = 1, capsize = 0)
+plt.errorbar(COSTS, means, yerr = errors, fmt = 'o-', color = 'black', ecolor = 'black', elinewidth = 1, capsize = 0)
 plt.axhline(y = 0, color = 'k', linestyle = '--', linewidth = 1, zorder = 0)
 plt.xlim((0.16 - 0.02, 0.32 + 0.02))
 # plt.ylim((-0.001, 0.013))

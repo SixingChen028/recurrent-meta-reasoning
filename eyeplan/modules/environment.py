@@ -20,7 +20,7 @@ class DecisionTreeEnv(gym.Env):
             self,
             num_nodes = 11,
             t_max = 100,
-            cost = 0.01,
+            cost = 0.08,
             scale_factor = 1 / 8,
             shuffle_nodes = True,
             mask_fixation = False,
@@ -86,7 +86,7 @@ class DecisionTreeEnv(gym.Env):
 
         self.time_elapsed += 1
         done = False
-        reward = -self.cost # initialize reward as cost
+        reward = -self.cost * self.scale_factor # initialize reward as cost
 
         # get type action and node action
         action_type = int(action) // self.num_nodes # ensure int
